@@ -4,7 +4,7 @@
 # The builder's Alpine release must match the runtime's below: sendspin-pipe links dynamically
 # against musl/libopus/libopusfile, which are not ABI-stable across Alpine releases.
 # golang:1.27-alpine3.22 doesn't exist (checked via skopeo list-tags); 3.24 is the newest that does.
-FROM docker.io/golang:1.27-alpine3.24 AS pipe
+FROM docker.io/golang:1.27-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS pipe
 RUN apk add --no-cache build-base opus-dev opusfile-dev
 WORKDIR /src
 COPY sendspin-pipe/ .
